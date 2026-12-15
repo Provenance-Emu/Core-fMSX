@@ -164,6 +164,7 @@ int main(void) {
     retro_run();
     tone_capacity = (size_t)(rate * 2);
     tone = malloc(tone_capacity * sizeof *tone);
+    if (!tone) fail(1, "out of memory");
     size_t total = 0;
     for (int i = 0; i < 60; i++) {
         run_frame();
@@ -188,7 +189,7 @@ int main(void) {
     for (size_t i = 1; i < tone_count; i++)
         if (tone[i - 1] < mean && tone[i] >= mean) rising++;
     const double hertz = rising * rate / (double)tone_count;
-    if (hertz < 420 || hertz > 460) fail(7, "PSG tone A is not about 440 Hz");
+    if (tone_count < rate || !(hertz >= 420 && hertz <= 460)) fail(7, "PSG tone A is not about 440 Hz");
     free(tone);
     tone = NULL;
 
@@ -212,7 +213,8 @@ int main(void) {
         expected[i].ram = malloc(ram_size);
         memcpy(expected[i].pixels, frame_pixels, pixels * 2);
         memcpy(expected[i].ram, ram, ram_size);
-        counted |= memcmp(expected[i].ram, saved_ram, ram_size) != 0;
+        // fMSX maps RAM segment 0 at $C000, so the counter is the first byte.
+        counted |= expected[i].ram[0] != saved_ram[0];
     }
     if (!counted) fail(14, "the program's counter at $C000 never changed");
     for (size_t i = 0; i < ram_size; i++) ram[i] = ~saved_ram[i];
