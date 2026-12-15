@@ -14,6 +14,7 @@
     "fmsx/EMULib/FDIDisk.c",
     "fmsx/EMULib/MCF.c",
     "fmsx/Z80/Z80.c",
+    "fmsx/fMSX/Patch.c",
     "fmsx/EMULib/I8255.c",
     "fmsx/EMULib/YM2413.c",
     "fmsx/EMULib/AY8910.c",
@@ -39,6 +40,7 @@
   "flags": [
     "-D__LIBRETRO__",
     "-DSKIP_STDIO_REDEFINES",
+    "-DPATCH_Z80",
     "-DNDEBUG",
     "-Wno-everything"
   ],
