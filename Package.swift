@@ -12,7 +12,7 @@ let package = Package(
         .binaryTarget(
             name: "libfmsx",
             url: "https://github.com/Provenance-Emu/Core-fMSX/releases/download/v0.1.0/libfmsx.xcframework.zip",
-            checksum: "0000000000000000000000000000000000000000000000000000000000000000"
+            checksum: "6f5842c2d4c79755fafcc31ef020cca8229e85f1bf008d29827c3b6984a50b0b"
         )
     ]
 )
