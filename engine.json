@@ -1,7 +1,7 @@
 {
   "module": "libfmsx",
   "compiler": "clang",
-  "engine": "fMSX",
+  "engine": "fmsx",
   "revision": "f04ffd2abebf49febf6cc5593428ea609b4cf5d1",
   "license": "fmsx/LICENSE",
   "sources": [
