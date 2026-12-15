@@ -66,8 +66,13 @@ static void video(const void *data, unsigned width, unsigned height, size_t pitc
     frame_delivered = true;
 }
 
+// The left channel of the last 60 checked frames, for the tone's frequency.
+static int16_t *tone;
+static size_t tone_count, tone_capacity;
+
 static void audio_sample(int16_t left, int16_t right) {
     frame_samples++;
+    if (tone && tone_count < tone_capacity) tone[tone_count++] = left;
     if (left < sample_min) sample_min = left;
     if (left > sample_max) sample_max = left;
     if (right < right_min) right_min = right;
@@ -157,6 +162,8 @@ int main(void) {
     // fMSX skips drawing the very first frame (its frame-skip counter starts
     // at zero), so run one frame before demanding a picture every frame.
     retro_run();
+    tone_capacity = (size_t)(rate * 2);
+    tone = malloc(tone_capacity * sizeof *tone);
     size_t total = 0;
     for (int i = 0; i < 60; i++) {
         run_frame();
@@ -172,6 +179,18 @@ int main(void) {
     const double seconds = 60.0 / av.timing.fps;
     if (total < rate * seconds * 0.97 || total > rate * seconds * 1.03) fail(6, "60 frames do not match the sample rate");
     if (sample_max - sample_min < 1000 || right_max - right_min < 1000) fail(7, "PSG tone A is silent");
+    // Tone period 254 gives 3579545 / 32 / 254 = 440 Hz. Count rising crossings
+    // of the mean, so a constant level or broadband noise fails.
+    double mean = 0;
+    for (size_t i = 0; i < tone_count; i++) mean += tone[i];
+    mean /= (double)tone_count;
+    size_t rising = 0;
+    for (size_t i = 1; i < tone_count; i++)
+        if (tone[i - 1] < mean && tone[i] >= mean) rising++;
+    const double hertz = rising * rate / (double)tone_count;
+    if (hertz < 420 || hertz > 460) fail(7, "PSG tone A is not about 440 Hz");
+    free(tone);
+    tone = NULL;
 
     uint8_t *ram = retro_get_memory_data(RETRO_MEMORY_SYSTEM_RAM);
     const size_t ram_size = retro_get_memory_size(RETRO_MEMORY_SYSTEM_RAM);
@@ -196,7 +215,7 @@ int main(void) {
         counted |= memcmp(expected[i].ram, saved_ram, ram_size) != 0;
     }
     if (!counted) fail(14, "the program's counter at $C000 never changed");
-    for (size_t i = 0; i < 0x100; i++) ram[i] = ~saved_ram[i];
+    for (size_t i = 0; i < ram_size; i++) ram[i] = ~saved_ram[i];
     if (!retro_unserialize(state, state_size)) fail(9, "retro_unserialize failed");
     if (memcmp(ram, saved_ram, ram_size) != 0) fail(11, "loading the state did not restore RAM");
     for (int i = 0; i < 10; i++) {
