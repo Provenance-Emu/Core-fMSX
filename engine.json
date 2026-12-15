@@ -1,0 +1,62 @@
+{
+  "module": "libfmsx",
+  "compiler": "clang",
+  "engine": "fMSX",
+  "revision": "f04ffd2abebf49febf6cc5593428ea609b4cf5d1",
+  "license": "fmsx/LICENSE",
+  "sources": [
+    "fmsx/libretro.c",
+    "fmsx/EMULib/Sound.c",
+    "fmsx/fMSX/MSX.c",
+    "fmsx/fMSX/V9938.c",
+    "fmsx/EMULib/SHA1.c",
+    "fmsx/EMULib/Floppy.c",
+    "fmsx/EMULib/FDIDisk.c",
+    "fmsx/EMULib/MCF.c",
+    "fmsx/Z80/Z80.c",
+    "fmsx/EMULib/I8255.c",
+    "fmsx/EMULib/YM2413.c",
+    "fmsx/EMULib/AY8910.c",
+    "fmsx/EMULib/SCC.c",
+    "fmsx/EMULib/WD1793.c",
+    "fmsx/NukeYKT/opll.c",
+    "fmsx/NukeYKT/WrapNukeYKT.c",
+    "fmsx/libretro-common/file/retro_dirent.c",
+    "fmsx/libretro-common/file/file_path.c",
+    "fmsx/libretro-common/file/file_path_io.c",
+    "fmsx/libretro-common/compat/compat_posix_string.c",
+    "fmsx/libretro-common/compat/compat_strl.c",
+    "fmsx/libretro-common/compat/compat_snprintf.c",
+    "fmsx/libretro-common/compat/fopen_utf8.c",
+    "fmsx/libretro-common/compat/compat_strcasestr.c",
+    "fmsx/libretro-common/encodings/encoding_utf.c",
+    "fmsx/libretro-common/streams/file_stream.c",
+    "fmsx/libretro-common/streams/file_stream_transforms.c",
+    "fmsx/libretro-common/time/rtime.c",
+    "fmsx/libretro-common/string/stdstring.c",
+    "fmsx/libretro-common/vfs/vfs_implementation.c"
+  ],
+  "flags": [
+    "-D__LIBRETRO__",
+    "-DSKIP_STDIO_REDEFINES",
+    "-DNDEBUG",
+    "-Wno-everything"
+  ],
+  "includes": [
+    "fmsx",
+    "fmsx/libretro-common/include",
+    "fmsx/EMULib",
+    "fmsx/Z80",
+    "fmsx/fMSX"
+  ],
+  "headers": {
+    "fmsx/libretro.h": "libfmsx/libretro.h"
+  },
+  "smoke": "smoke/main.c",
+  "smoke_flags": [
+    "-std=gnu11"
+  ],
+  "link": [
+    "m"
+  ]
+}

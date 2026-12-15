@@ -1,0 +1,3 @@
+[submodule "fmsx"]
+	path = fmsx
+	url = https://github.com/Provenance-Emu/fmsx-libretro.git
